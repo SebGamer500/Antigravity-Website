@@ -2,12 +2,12 @@
 <html lang="es">
     <head>
         <meta charset="utf-8"/>
-        <meta name="viewport" content="width=device-width"/>
+        <meta name="viewport" content="width=device-width initial-scale=1.0"/>
 
         <title>Perfil</title>
         <link
             href="https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300|Sonsie+One"
-            rel="sylesheet"/>
+            rel="stylesheet"/>
     </head>
 
     <body>
@@ -15,28 +15,34 @@
             <h1>Tu Cuenta</h1> 
         </header>
 
-        <ul>
-            <li><a href="index.html"> Inicio</a> </li>
-        </ul>
-        <h2>Información</h2>
-        <table border="3">
-            <tr>
+        <nav>
+            <ul>
+                <li><a href="index.html"> Inicio</a> </li>
+            </ul>
+        </nav>
+
+        <hr/>
+
+        <main> 
+            <h2>Información</h2>
+            <table border="1">
+            <thead>
                 <td>Usuario</td>
                 <td>Correo</td>
                 <td>Cel</td>
-            </tr>
-            <tr>
+            </thead>
+            <tbody>
                 <td>Sebastian</td>
                 <td>sebas@gmail.com</td>
                 <td>9989785647</td>
-            </tr>
+            </tbody>
         </table>
 
-        <h1>Formulario</h1>
+        <h3>Formulario</h3>
         <p>Editar Datos</p> 
         <form>
             <label>Usuario</label>
-            <input type="text" placeholder="Nombre de Usuario"/>
+            <input type="text" placeholder="Nombre de Usuario" required/>
 
             <label>Correo</label>
             <input type="email" placeholder="example@example.com"/>
@@ -51,6 +57,10 @@
 
             <input type="submit" value="Enviar">
         </form>
+            
+        </main>
+        
+   
     </body>
 
 </html>
