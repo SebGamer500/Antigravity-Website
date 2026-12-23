@@ -2,7 +2,7 @@
 <html lang="es">
     <head>
         <meta charset="utf-8"/>
-        <meta name="viewport" content="width=device-width initial-scale=1.0"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
         <title>AntiGravity</title>
         <link
@@ -12,7 +12,7 @@
 
     <body>
         <header>
-            <img width="280" src="img/AntiGravity Logo.jpeg" alt="AG Logo">
+            <img width="280" src="img/AntiGravity_Logo.jpeg" alt="AG Logo">
         </header>
 
         <nav>
@@ -34,12 +34,11 @@
         <main>
         <section id="hero">
         <h1> 
-            Tienda de coleccionismo con más de 29 años en el rubro ✨️ <br/> 
-            Encuentra tus artículos favoritos de anime, comics, videojuegos, kpop y ciencia ficción 🛸
+            Tienda de coleccionismo con más de 29 años en el rubro ✨️
         </h1>
-
-        <label for="catalogo">Ir al Catálogo</label>
-        <button type="button" name="catalogo" id="catalogo"><a href="#catalogo">¡Vamos!</a></button>
+        <p>Encuentra tus artículos favoritos de anime, comics, videojuegos, kpop y ciencia ficción 🛸</p>
+        
+        <a href="#catalogo">Vamos al Catálogo</a>
         </section> 
 
         <section id="catalogo">
@@ -51,7 +50,7 @@
             </article>
 
             <article>
-                <h3>Funko Agente J</h3> <img src="img/agent J.jpg" alt="Funko AJ" width="200">
+                <h3>Funko Agente J</h3> <img src="img/agent_J.jpg" alt="Funko AJ" width="200">
                 <p>Funko Agente J De "Hombres de Negro"</p>
                 <p><strong>$239 MXN</strong></p>
             </article>
@@ -64,31 +63,33 @@
         </section>
 
         <section id="pedido">
-            <h4>Hacer Pedido</h4>
+            <h2>Hacer Pedido</h4>
 
             <form name="pedido" id="pedido_id">
-                <label for="cliente">Cliente</label>
-                <input type="text" required placeholder="Nombre" name="Cliente" id="cliente_id">
+                <label for="cliente_id">Cliente</label>
+                <input type="text" required placeholder="Nombre" name="cliente" id="cliente_id">
 
-                <label for="producto">Producto</label>
+                <label for="producto_id">Producto</label>
                 <select name="producto" id="producto_id">
-                    <option>Funko Michael Jackson</option>
-                    <option>Funko Agente J</option>
-                    <option>Funko Pikachu</option>
+                    <option value="funko-mj">Funko Michael Jackson</option>
+                    <option value="funlo-AJ">Funko Agente J</option>
+                    <option value="funko-pickahu">Funko Pikachu</option>
                 </select>
 
-                <label for="cantidad">Cantidad</label>
+                <label for="cantidad_id">Cantidad</label>
                 <input type="number" min="1" value="1" name="cantidad" id="cantidad_id">
 
                 <label for="tel">Telefono</label>
                 <input type="tel" placeholder="99xx-xx-xx-xx" name="tel" id="tel_id">
+
+                <button type="submit">Enviar</button>
             </form>
         </section>
 
         <section id="ubicacion">
-            <h5>Donde Encontrarnos</h5>
+            <h2>Donde Encontrarnos</h5>
             <p>Perif. Carlos Pellicer Cámara 1840, Carrizal, 86108 Villahermosa, Tab.</p>
-            <h6>Dias y Horarios de Atención</h6>
+            <h3>Dias y Horarios de Atención</h6>
             <p>Lunes a Domingo de 12pm - 9pm</p>
             <p><a href="https://www.instagram.com/antigravity_collectors/">Instagram</a></p>
         </section>
