@@ -2,15 +2,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const elementos = document.querySelectorAll('[data-reveal]');
     if (!elementos.length) return;
 
-    // Respeta la preferencia del sistema si el usuario desactivó animaciones
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) {
         elementos.forEach((el) => el.classList.add('is-revealed'));
         return;
     }
 
-    // Divide un texto en palabras y letras individuales para caer de izquierda a derecha
-    const prepararTextoEnLetras = (el) => {
+    const isMobile = window.innerWidth < 768;
+
+    const prepararTextoAnimado = (el) => {
         const textoOriginal = el.textContent.trim().replace(/\s+/g, ' ');
         if (!textoOriginal) return;
 
@@ -18,10 +18,29 @@ document.addEventListener('DOMContentLoaded', () => {
         el.textContent = '';
 
         const palabras = textoOriginal.split(' ');
-        const totalLetras = textoOriginal.replace(/\s/g, '').length;
         const delayBase = Number(el.dataset.revealDelay || 0);
 
-        // Ajusta el ritmo automáticamente según el largo del texto (rápido en párrafos, firme en títulos)
+        // En celular anima palabra por palabra (80% menos nodos DOM, misma caída fluida)
+        if (isMobile) {
+            const pasoPalabraMs = Math.min(55, Math.max(26, Math.round(420 / Math.max(palabras.length, 1))));
+
+            palabras.forEach((palabra, idxPalabra) => {
+                const spanPalabra = document.createElement('span');
+                spanPalabra.className = 'reveal-char';
+                spanPalabra.setAttribute('aria-hidden', 'true');
+                spanPalabra.textContent = palabra;
+                spanPalabra.style.setProperty('--char-delay', `${delayBase + idxPalabra * pasoPalabraMs}ms`);
+                el.appendChild(spanPalabra);
+
+                if (idxPalabra < palabras.length - 1) {
+                    el.appendChild(document.createTextNode(' '));
+                }
+            });
+            return;
+        }
+
+        // En escritorio mantiene tu caída letra por letra
+        const totalLetras = textoOriginal.replace(/\s/g, '').length;
         const pasoMs = Math.min(26, Math.max(10, Math.round(760 / Math.max(totalLetras, 1))));
         let indiceLetra = 0;
 
@@ -41,25 +60,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
             el.appendChild(spanPalabra);
 
-            // Espacio real entre palabras para que los saltos de línea funcionen normal
             if (idxPalabra < palabras.length - 1) {
                 el.appendChild(document.createTextNode(' '));
             }
         });
     };
 
-    // Prepara cada elemento según su tipo de aparición
     elementos.forEach((el) => {
         const tipo = el.dataset.reveal;
 
         if (tipo === 'text-drop') {
-            prepararTextoEnLetras(el);
+            prepararTextoAnimado(el);
         } else if (tipo === 'fade-drop' && el.dataset.revealDelay) {
             el.style.setProperty('--reveal-delay', `${el.dataset.revealDelay}ms`);
         }
     });
 
-    // Observa cuándo entra cada bloque en la zona visible al bajar el scroll
     const observer = new IntersectionObserver(
         (entries) => {
             let indiceTarjeta = 0;
@@ -71,7 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 const tipo = el.dataset.reveal;
 
                 if (tipo === 'card-snap') {
-                    // Si entran varias tarjetas a la vez (escritorio), encajan en cascada de izquierda a derecha
                     const delay = indiceTarjeta * 140;
                     indiceTarjeta++;
 
@@ -91,13 +106,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     el.classList.add('is-revealed');
                 }
 
-                // Se ejecuta una sola vez por elemento
                 observer.unobserve(el);
             });
         },
         {
-            threshold: 0.15,
-            rootMargin: '0px 0px -10% 0px'
+            threshold: 0.12,
+            rootMargin: '0px 0px -8% 0px'
         }
     );
 

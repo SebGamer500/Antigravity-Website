@@ -1,422 +1,446 @@
-        @keyframes carrusel-continuo {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
-        }
+@keyframes carrusel-continuo {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
 
-        /* Viñeta cinematográfica en carbón cálido */
-        .hero-vignette {
-            background:
-                radial-gradient(ellipse at center, rgba(16, 13, 14, 0.56) 0%, rgba(16, 13, 14, 0.80) 100%),
-                linear-gradient(to bottom, rgba(20, 12, 14, 0.72) 0%, rgba(20, 12, 14, 0.24) 48%, rgba(20, 12, 14, 0.72) 100%);
-        }
+/* Congela el carrusel mientras las cartas de categorías están abiertas */
+#carousel-track.is-paused {
+    animation-play-state: paused !important;
+}
 
-        .hero-warm-glow {
-            background: radial-gradient(ellipse at center, rgba(255, 138, 0, 0.14) 0%, rgba(255, 138, 0, 0) 65%);
-        }
+/* Banner animado solo por GPU (sin recalcular altura en scroll) */
+#hero-banner {
+    will-change: transform;
+}
 
-        /* === TÍTULO CÓMIC FLOTANTE === */
-        #floating-logo {
-            transform-origin: center center;
-            will-change: transform;
-        }
+/* Apertura suave del espacio del logo sin recalcular Flexbox en cada fotograma */
+#header-logo-slot {
+    transition:
+        width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-        .comic-letter {
-            cursor: pointer;
-        }
+/* Viñeta cinematográfica en carbón cálido */
+.hero-vignette {
+    background:
+        radial-gradient(ellipse at center, rgba(16, 13, 14, 0.56) 0%, rgba(16, 13, 14, 0.80) 100%),
+        linear-gradient(to bottom, rgba(20, 12, 14, 0.72) 0%, rgba(20, 12, 14, 0.24) 48%, rgba(20, 12, 14, 0.72) 100%);
+}
 
-        .comic-letter .letter-lift {
-            transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.24s ease;
-            will-change: transform;
-        }
+.hero-warm-glow {
+    background: radial-gradient(ellipse at center, rgba(255, 138, 0, 0.14) 0%, rgba(255, 138, 0, 0) 65%);
+}
 
-        .comic-letter:hover .letter-lift {
-            transform: translateY(-7px) scale(1.03);
-            filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.65));
-        }
+/* === TÍTULO CÓMIC FLOTANTE === */
+#floating-logo {
+    transform-origin: center center;
+    will-change: transform;
+}
 
-        /* Cuando el logo está acoplado en pequeño en la esquina superior izquierda */
-        #floating-logo.is-docked .comic-letter:hover .letter-lift {
-            transform: none;
-            filter: none;
-        }
+.comic-letter {
+    cursor: pointer;
+}
 
-        #floating-logo.is-docked svg {
-            cursor: pointer;
-            transition: filter 0.2s ease;
-        }
+.comic-letter .letter-lift {
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.24s ease;
+}
 
-        #floating-logo.is-docked svg:hover {
-            filter: brightness(1.08) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
-        }
+.comic-letter:hover .letter-lift {
+    transform: translateY(-7px) scale(1.03);
+    filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.65));
+}
 
-        /* === CARTA MISTERIOSA: BRILLO CRISTALINO + INSPECCIÓN 3D === */
-        @keyframes crystal-sweep-tr-bl {
-            0% {
-                transform: translate(38%, -38%);
-                opacity: 0;
-                animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1);
-            }
-            6% {
-                opacity: 1;
-            }
-            36% {
-                transform: translate(-38%, 38%);
-                opacity: 1;
-            }
-            42%, 100% {
-                transform: translate(-38%, 38%);
-                opacity: 0;
-            }
-        }
+#floating-logo.is-docked .comic-letter:hover .letter-lift {
+    transform: none;
+    filter: none;
+}
 
-        @keyframes crystal-aura-pulse {
-            0%, 44%, 100% {
-                box-shadow:
-                    0 18px 34px -8px rgba(21, 18, 19, 0.30),
-                    0 0 0 1px rgba(148, 163, 184, 0.35);
-            }
-            18% {
-                box-shadow:
-                    0 20px 38px -6px rgba(21, 18, 19, 0.34),
-                    0 0 26px 4px rgba(148, 163, 184, 0.55),
-                    0 0 14px 2px rgba(186, 230, 253, 0.80);
-            }
-        }
+#floating-logo.is-docked svg {
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
 
-        .mystery-card {
-            perspective: 1000px;
-        }
+#floating-logo.is-docked svg:hover {
+    filter: brightness(1.08) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+}
 
-        .card-tilt-stage {
-            display: block;
-            transform-style: preserve-3d;
-            will-change: transform;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+/* === CARTA MISTERIOSA: BRILLO CRISTALINO + INSPECCIÓN 3D === */
+@keyframes crystal-sweep-tr-bl {
+    0% {
+        transform: translate3d(38%, -38%, 0);
+        opacity: 0;
+        animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1);
+    }
+    6% {
+        opacity: 1;
+    }
+    36% {
+        transform: translate3d(-38%, 38%, 0);
+        opacity: 1;
+    }
+    42%, 100% {
+        transform: translate3d(-38%, 38%, 0);
+        opacity: 0;
+    }
+}
 
-        .mystery-card.is-tilting .card-tilt-stage {
-            transition: transform 0.08s ease-out;
-        }
+@keyframes crystal-aura-pulse {
+    0%, 44%, 100% {
+        box-shadow:
+            0 18px 34px -8px rgba(21, 18, 19, 0.30),
+            0 0 0 1px rgba(148, 163, 184, 0.35);
+    }
+    18% {
+        box-shadow:
+            0 20px 38px -6px rgba(21, 18, 19, 0.34),
+            0 0 26px 4px rgba(148, 163, 184, 0.55),
+            0 0 14px 2px rgba(186, 230, 253, 0.80);
+    }
+}
 
-        .card-inspect-glare {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            opacity: 0;
-            mix-blend-mode: screen;
-            transition: opacity 0.3s ease;
-            background: radial-gradient(
-                circle at var(--glare-x, 50%) var(--glare-y, 50%),
-                rgba(255, 255, 255, 0.42) 0%,
-                rgba(224, 242, 254, 0.16) 28%,
-                transparent 62%
-            );
-        }
+.mystery-card {
+    perspective: 1000px;
+}
 
-        .mystery-card.is-tilting .card-inspect-glare {
-            opacity: 1;
-        }
+.card-crystal-frame {
+    box-shadow:
+        0 18px 34px -8px rgba(21, 18, 19, 0.30),
+        0 0 0 1px rgba(148, 163, 184, 0.35);
+}
 
-        .mystery-card[data-state="idle"] .card-crystal-frame {
-            animation: crystal-aura-pulse 4s infinite;
-        }
+.card-tilt-stage {
+    display: block;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-        .crystal-rim-sweep {
-            position: absolute;
-            top: -100%;
-            left: -100%;
-            width: 300%;
-            height: 300%;
-            pointer-events: none;
-            background: linear-gradient(
-                225deg,
-                transparent 38%,
-                rgba(203, 213, 225, 0.5) 45%,
-                rgba(255, 255, 255, 1) 50%,
-                rgba(186, 230, 253, 0.85) 54%,
-                transparent 62%
-            );
-        }
+.mystery-card.is-tilting .card-tilt-stage {
+    will-change: transform;
+    transition: transform 0.08s ease-out;
+}
 
-        .crystal-face-sweep {
-            position: absolute;
-            top: -100%;
-            left: -100%;
-            width: 300%;
-            height: 300%;
-            pointer-events: none;
-            mix-blend-mode: screen;
-            background: linear-gradient(
-                225deg,
-                transparent 37%,
-                rgba(226, 232, 240, 0.14) 43%,
-                rgba(255, 255, 255, 0.78) 48.5%,
-                rgba(224, 242, 254, 0.92) 50%,
-                rgba(255, 255, 255, 0.35) 52.5%,
-                rgba(203, 213, 225, 0.15) 56%,
-                transparent 62%
-            );
-        }
+.card-inspect-glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    mix-blend-mode: screen;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(224, 242, 254, 0.16) 28%,
+        transparent 62%
+    );
+}
 
-        .mystery-card[data-state="idle"] .crystal-rim-sweep,
-        .mystery-card[data-state="idle"] .crystal-face-sweep {
-            animation: crystal-sweep-tr-bl 4s infinite;
-        }
+.mystery-card.is-tilting .card-inspect-glare {
+    opacity: 1;
+}
 
-          /* === ANIMACIONES DE APARICIÓN AL HACER SCROLL === */
+/* Pulso de box-shadow solo en dispositivos con cursor (evita repintados continuos en móvil) */
+@media (hover: hover) and (pointer: fine) {
+    .mystery-card[data-state="idle"] .card-crystal-frame {
+        animation: crystal-aura-pulse 4s infinite;
+    }
+}
 
-        /* 1. Caída firme de letras de izquierda a derecha */
-        .reveal-word {
-            display: inline-block;
-            white-space: nowrap;
-        }
+.crystal-rim-sweep {
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 300%;
+    height: 300%;
+    pointer-events: none;
+    background: linear-gradient(
+        225deg,
+        transparent 38%,
+        rgba(203, 213, 225, 0.5) 45%,
+        rgba(255, 255, 255, 1) 50%,
+        rgba(186, 230, 253, 0.85) 54%,
+        transparent 62%
+    );
+}
 
-        .reveal-char {
-            display: inline-block;
-            opacity: 0;
-            transform: translateY(-22px);
-            will-change: transform, opacity;
-            transition:
-                opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--char-delay, 0ms),
-                transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--char-delay, 0ms);
-        }
+.crystal-face-sweep {
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 300%;
+    height: 300%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    background: linear-gradient(
+        225deg,
+        transparent 37%,
+        rgba(226, 232, 240, 0.14) 43%,
+        rgba(255, 255, 255, 0.78) 48.5%,
+        rgba(224, 242, 254, 0.92) 50%,
+        rgba(255, 255, 255, 0.35) 52.5%,
+        rgba(203, 213, 225, 0.15) 56%,
+        transparent 62%
+    );
+}
 
-        .is-revealed .reveal-char {
-            opacity: 1;
-            transform: translateY(0);
-        }
+/* En móvil quita mix-blend-mode costoso manteniendo el barrido de brillo limpio */
+@media (max-width: 767px) {
+    .crystal-face-sweep {
+        mix-blend-mode: normal;
+        opacity: 0.75;
+    }
+}
 
-        /* Contenedor de etiqueta (oculta también el fondo de la cápsula antes de aparecer) */
-        .reveal-pill {
-            opacity: 0;
-            transform: translateY(-10px);
-            transition:
-                opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+.mystery-card[data-state="idle"] .crystal-rim-sweep,
+.mystery-card[data-state="idle"] .crystal-face-sweep {
+    animation: crystal-sweep-tr-bl 4s infinite;
+}
 
-        .reveal-pill.is-revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
+/* === ANIMACIONES DE APARICIÓN AL HACER SCROLL === */
+.reveal-word {
+    display: inline-block;
+    white-space: nowrap;
+}
 
-        /* Elementos de apoyo (líneas decorativas y enlace) */
-        .reveal-fade-drop {
-            opacity: 0;
-            transform: translateY(-14px);
-            transition:
-                opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
-        }
+/* SIN will-change permanente: evita saturar la memoria gráfica en celulares */
+.reveal-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition:
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--char-delay, 0ms),
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) var(--char-delay, 0ms);
+}
 
-        .reveal-fade-drop.is-revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
+.is-revealed .reveal-char {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-        /* 2. Tarjetas de ofertas: subida suave con efecto de encaje (ease-out exponencial) */
-        @keyframes card-snap-in {
-            0% {
-                opacity: 0;
-                transform: translateY(58px) scale(0.95);
-            }
-            65% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
+.reveal-pill {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+        opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-        /* Oculta antes de entrar; al terminar (.is-revealed) no interfiere con el :hover de Tailwind */
-        .reveal-card:not(.is-revealing):not(.is-revealed) {
-            opacity: 0;
-            transform: translateY(58px) scale(0.95);
-            pointer-events: none;
-        }
+.reveal-pill.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-        .reveal-card.is-revealing {
-            will-change: transform, opacity;
-            animation: card-snap-in 0.70s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
-        }
+.reveal-fade-drop {
+    opacity: 0;
+    transform: translateY(-14px);
+    transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
 
-                /* === ESCENARIO DE BARAJA, DESPLIEGUE ELEVADO, CAÍDA Y DESTELLO === */
-        #card-deck-overlay {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
+.reveal-fade-drop.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-        #card-deck-overlay.is-open {
-            opacity: 1;
-            pointer-events: auto;
-        }
+@keyframes card-snap-in {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 52px, 0) scale(0.95);
+    }
+    65% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
 
-        .deck-card-slot {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            margin: 0;
-            perspective: 1200px;
-            will-change: transform, opacity;
-            transform-origin: center center;
-        }
+.reveal-card:not(.is-revealing):not(.is-revealed) {
+    opacity: 0;
+    transform: translate3d(0, 52px, 0) scale(0.95);
+    pointer-events: none;
+}
 
-        /* Fase A y B: viaje al centro y abanico curvo más ágiles */
-        .deck-card-slot.phase-gather {
-            transition:
-                transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.24s ease;
-        }
+.reveal-card.is-revealing {
+    will-change: transform, opacity;
+    animation: card-snap-in 0.70s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) both;
+}
 
-        /* Fase C: despliegue lateral exponencial más fluido */
-        .deck-card-slot.phase-spread {
-            transition:
-                transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
-                opacity 0.26s ease;
-        }
+/* === ESCENARIO DE BARAJA, DESPLIEGUE ELEVADO, CAÍDA Y DESTELLO === */
+#card-deck-overlay {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+}
 
-        /* Capa vertical: sube al abrirse (.is-lifted) y cae con rebote (.is-settling) */
-        .deck-card-bounce {
-            width: 100%;
-            height: 100%;
-            transform-style: preserve-3d;
-            transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: transform;
-        }
+#card-deck-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
 
-        /* Mientras se despliegan y giran, ya quedan elevadas listas para caer */
-        .deck-card-slot.is-lifted .deck-card-bounce {
-            transform: translateY(-28px) scale(1.05);
-        }
+.deck-card-slot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin: 0;
+    perspective: 1200px;
+    will-change: transform, opacity;
+    transform-origin: center center;
+}
 
-        /* Caída directa desde arriba con leve rebote al llegar a su sitio */
-        @keyframes deck-card-drop {
-            0% {
-                transform: translateY(-28px) scale(1.05);
-                animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
-            }
-            42% {
-                /* Impacto firme en su lugar */
-                transform: translateY(5px) scale(0.985);
-                animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-            }
-            68% {
-                /* Leve rebote */
-                transform: translateY(-7px) scale(1.012);
-                animation-timing-function: ease-in-out;
-            }
-            86% {
-                transform: translateY(1.5px) scale(0.998);
-            }
-            100% {
-                transform: translateY(0) scale(1);
-            }
-        }
+.deck-card-slot.phase-gather {
+    transition:
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s ease;
+}
 
-        .deck-card-slot.is-settling .deck-card-bounce {
-            transition: none;
-            animation: deck-card-drop 0.46s both;
-        }
+.deck-card-slot.phase-spread {
+    transition:
+        transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.26s ease;
+}
 
-        /* Hover limpio una vez colocadas */
-        .deck-card-slot.is-ready .deck-card-bounce {
-            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+.deck-card-bounce {
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
 
-        .deck-card-slot.is-ready:hover .deck-card-bounce {
-            transform: translateY(-10px) scale(1.035);
-        }
+.deck-card-slot.is-lifted .deck-card-bounce {
+    transform: translate3d(0, -28px, 0) scale(1.05);
+}
 
-        /* Giro 3D seco y suave */
-        .deck-card-flipper {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transform-style: preserve-3d;
-            transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
-            will-change: transform;
-        }
+@keyframes deck-card-drop {
+    0% {
+        transform: translate3d(0, -28px, 0) scale(1.05);
+        animation-timing-function: cubic-bezier(0.55, 0.06, 0.68, 0.19);
+    }
+    42% {
+        transform: translate3d(0, 5px, 0) scale(0.985);
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    68% {
+        transform: translate3d(0, -7px, 0) scale(1.012);
+        animation-timing-function: ease-in-out;
+    }
+    86% {
+        transform: translate3d(0, 1.5px, 0) scale(0.998);
+    }
+    100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
 
-        .deck-card-slot.is-flipped .deck-card-flipper {
-            transform: rotateY(180deg);
-        }
+.deck-card-slot.is-settling .deck-card-bounce {
+    transition: none;
+    animation: deck-card-drop 0.46s both;
+}
 
-        /* Caras frontal y trasera */
-        .deck-card-face {
-            position: absolute;
-            inset: 0;
-            border-radius: 20px;
-            overflow: hidden;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
+.deck-card-slot.is-ready .deck-card-bounce {
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-        .deck-card-face.is-front {
-            transform: rotateY(180deg);
-        }
+@media (hover: hover) and (pointer: fine) {
+    .deck-card-slot.is-ready:hover .deck-card-bounce {
+        transform: translate3d(0, -10px, 0) scale(1.035);
+    }
+}
 
-        /* Destello horizontal de izquierda a derecha */
-        @keyframes deck-shimmer-sweep {
-            0% {
-                opacity: 0;
-                transform: translateX(-150%) skewX(-18deg);
-            }
-            12% {
-                opacity: 1;
-            }
-            85% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 0;
-                transform: translateX(215%) skewX(-18deg);
-            }
-        }
+.deck-card-flipper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
 
-        @keyframes deck-shimmer-glow {
-            0%, 100% {
-                box-shadow: 0 22px 45px rgba(0, 0, 0, 0.6);
-            }
-            45% {
-                box-shadow:
-                    0 24px 50px rgba(0, 0, 0, 0.65),
-                    0 0 28px 4px rgba(255, 228, 94, 0.45);
-            }
-        }
+.deck-card-slot.is-flipped .deck-card-flipper {
+    transform: rotateY(180deg);
+}
 
-        .deck-card-shimmer {
-            position: absolute;
-            top: -20%;
-            left: 0;
-            width: 70%;
-            height: 140%;
-            z-index: 20;
-            pointer-events: none;
-            opacity: 0;
-            mix-blend-mode: screen;
-            transform: translateX(-150%) skewX(-18deg);
-            background: linear-gradient(
-                90deg,
-                transparent 0%,
-                rgba(255, 228, 94, 0.20) 24%,
-                rgba(255, 255, 255, 0.92) 48%,
-                rgba(255, 228, 94, 0.55) 60%,
-                rgba(255, 155, 21, 0.18) 78%,
-                transparent 100%
-            );
-        }
+.deck-card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
 
-        .deck-card-slot.is-shimmering .deck-card-shimmer {
-            animation: deck-shimmer-sweep 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--shimmer-delay, 0ms) both;
-        }
+.deck-card-face.is-front {
+    transform: rotateY(180deg);
+}
 
-        .deck-card-slot.is-shimmering .deck-card-face.is-front {
-            animation: deck-shimmer-glow 0.32s ease-out var(--shimmer-delay, 0ms) both;
-        }
+@keyframes deck-shimmer-sweep {
+    0% {
+        opacity: 0;
+        transform: translate3d(-150%, 0, 0) skewX(-18deg);
+    }
+    12% {
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(215%, 0, 0) skewX(-18deg);
+    }
+}
 
+@keyframes deck-shimmer-glow {
+    0%, 100% {
+        box-shadow: 0 22px 45px rgba(0, 0, 0, 0.6);
+    }
+    45% {
+        box-shadow:
+            0 24px 50px rgba(0, 0, 0, 0.65),
+            0 0 28px 4px rgba(255, 228, 94, 0.45);
+    }
+}
+
+.deck-card-shimmer {
+    position: absolute;
+    top: -20%;
+    left: 0;
+    width: 70%;
+    height: 140%;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    mix-blend-mode: screen;
+    transform: translate3d(-150%, 0, 0) skewX(-18deg);
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 228, 94, 0.20) 24%,
+        rgba(255, 255, 255, 0.92) 48%,
+        rgba(255, 228, 94, 0.55) 60%,
+        rgba(255, 155, 21, 0.18) 78%,
+        transparent 100%
+    );
+}
+
+@media (max-width: 767px) {
+    .deck-card-shimmer {
+        mix-blend-mode: normal;
+    }
+}
+
+.deck-card-slot.is-shimmering .deck-card-shimmer {
+    animation: deck-shimmer-sweep 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--shimmer-delay, 0ms) both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .deck-card-slot.is-shimmering .deck-card-face.is-front {
+        animation: deck-shimmer-glow 0.32s ease-out var(--shimmer-delay, 0ms) both;
+    }
+}

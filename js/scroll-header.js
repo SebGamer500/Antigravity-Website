@@ -5,13 +5,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const floatingLogo = document.getElementById('floating-logo');
     const logoSlot = document.getElementById('header-logo-slot');
     const comicSvg = document.getElementById('comic-logo');
+    const carouselTrack = document.getElementById('carousel-track');
 
     if (!header || !heroBanner || !heroSpacer || !floatingLogo || !logoSlot) return;
 
-    const SVG_RATIO = 380 / 1100; // Proporción exacta del viewBox de #comic-logo
-
-    // Suavizado independiente de los Hz del monitor (7 = muy sedoso, 10 = equilibrado, 14 = más pegado)
-    const SMOOTH_SPEED = 8;
+    const SVG_RATIO = 380 / 1100;
+    const SMOOTH_SPEED = 9;
 
     const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
     const lerp = (a, b, t) => a + (b - a) * t;
@@ -23,39 +22,41 @@ document.addEventListener('DOMContentLoaded', () => {
     let smoothScrollY = 0;
     let rafId = null;
     let lastTime = 0;
+    let isSlotOpen = false;
+    let isBannerDocked = false;
+    let isBannerHidden = false;
+    let lastViewportWidth = window.innerWidth;
 
     const computeMetrics = () => {
         const vw = window.innerWidth;
         const isDesktop = vw >= 1024;
         const isTablet = vw >= 640 && vw < 1024;
+        const isMobileHeader = vw < 768;
 
-        // Altura inicial del carrusel (coincide con las clases h-[...] del HTML)
         const maxHeroH = isDesktop ? 580 : isTablet ? 520 : 460;
         const headerH = header.offsetHeight;
 
-        // Franja visible del carrusel que permanece fija debajo de la banda roja
-        const visibleStripH = isDesktop ? 20 : isTablet ? 70 : 54;
+        // En móvil (< 768px) el carrusel se oculta por completo (0px); en tablet/escritorio conserva su franja
+        const visibleStripH = isMobileHeader ? 0 : isDesktop ? 20 : 70;
         const minHeroH = headerH + visibleStripH;
         const maxCollapse = Math.max(0, maxHeroH - minHeroH);
 
-        // Tamaño del logo grande en el centro del carrusel
+        // Si en móvil no queda franja, deja que suba toda su altura para salir del todo de la vista
+        const maxBannerShift = visibleStripH === 0 ? maxHeroH : maxCollapse;
+
         const baseW = Math.min(vw - 32, 820);
         const baseH = baseW * SVG_RATIO;
 
-        // Posición inicial centrada en el carrusel (dejando aire sobre la carta inferior)
         const cardSafeBottom = isDesktop ? 108 : isTablet ? 96 : 84;
         const startX = vw / 2;
         const startY = headerH + (maxHeroH - headerH - cardSafeBottom) / 2;
 
-        // Momento exacto en el que el borde superior de las letras toca la banda roja
         const visualTopOffset = baseH * 0.36;
         const touchScroll = Math.max(16, (startY - visualTopOffset) - (headerH + 6));
 
-        // El recorrido del logo abarca todo el colapso restante del carrusel (sin apurarse)
         const morphDistance = Math.max(240, maxCollapse - touchScroll);
         const morphEnd = touchScroll + morphDistance;
 
-        // Tamaño y posición final dentro de la esquina superior izquierda de la banda roja
         const slotTargetW = vw >= 768 ? 250 : 108;
         const slotTargetGap = vw >= 768 ? 16 : 10;
         const slotRect = logoSlot.getBoundingClientRect();
@@ -66,7 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
         metrics = {
             maxHeroH,
             minHeroH,
+            visibleStripH,
             maxCollapse,
+            maxBannerShift,
             baseW,
             baseH,
             startX,
@@ -81,40 +84,52 @@ document.addEventListener('DOMContentLoaded', () => {
             endScale
         };
 
+        heroBanner.style.height = `${maxHeroH}px`;
         heroSpacer.style.height = `${maxHeroH}px`;
         floatingLogo.style.width = `${baseW}px`;
         floatingLogo.style.height = `${baseH}px`;
+
+        if (isSlotOpen) {
+            logoSlot.style.width = `${slotTargetW}px`;
+            logoSlot.style.marginRight = `${slotTargetGap}px`;
+        }
     };
 
-    const updateBannerHeight = () => {
-        const collapse = clamp(window.scrollY, 0, metrics.maxCollapse);
-        const currentH = metrics.maxHeroH - collapse;
+    const updateBannerPosition = () => {
+        const shift = clamp(window.scrollY, 0, metrics.maxBannerShift);
+        heroBanner.style.transform = `translate3d(0, -${shift.toFixed(1)}px, 0)`;
 
-        heroBanner.style.height = `${currentH}px`;
+        // Cuando en móvil ya desapareció por completo arriba, se oculta y pausa para ahorrar GPU
+        const isFullyHidden = metrics.visibleStripH === 0 && shift >= metrics.maxBannerShift - 1;
+        if (isFullyHidden !== isBannerHidden) {
+            isBannerHidden = isFullyHidden;
+            heroBanner.style.visibility = isFullyHidden ? 'hidden' : 'visible';
+            if (carouselTrack) {
+                carouselTrack.style.animationPlayState = isFullyHidden ? 'paused' : 'running';
+            }
+        }
 
-        if (collapse >= metrics.maxCollapse - 1) {
-            heroBanner.classList.add('shadow-[0_10px_28px_rgba(0,0,0,0.32)]');
-        } else {
-            heroBanner.classList.remove('shadow-[0_10px_28px_rgba(0,0,0,0.32)]');
+        // La sombra extra solo aplica cuando sí queda una franja visible (tablet/escritorio)
+        const dockedNow = metrics.visibleStripH > 0 && shift >= metrics.maxCollapse - 1;
+        if (dockedNow !== isBannerDocked) {
+            isBannerDocked = dockedNow;
+            heroBanner.classList.toggle('shadow-[0_10px_28px_rgba(0,0,0,0.32)]', dockedNow);
         }
     };
 
     const renderLogoFromScroll = (s) => {
-        // Progreso continuo de 0 a 1 a partir del contacto con la banda roja
         const t = clamp((s - metrics.touchScroll) / metrics.morphDistance, 0, 1);
 
-        // Curvas separadas para evitar quiebres bruscos:
-        // - Y usa easeOutQuad para continuar la velocidad vertical del scroll sin frenar en seco
-        // - X y escala usan smoothstep + potencia exponencial para un encogimiento visual constante
         const easeXY = smoothstep(t);
         const easeY = easeOutQuad(t);
 
-        // El espacio del header se abre al mismo ritmo que llega el logo
-        logoSlot.style.width = `${(metrics.slotTargetW * easeXY).toFixed(2)}px`;
-        logoSlot.style.marginRight = `${(metrics.slotTargetGap * easeXY).toFixed(2)}px`;
+        const shouldOpenSlot = t > 0.12;
+        if (shouldOpenSlot !== isSlotOpen) {
+            isSlotOpen = shouldOpenSlot;
+            logoSlot.style.width = shouldOpenSlot ? `${metrics.slotTargetW}px` : '0px';
+            logoSlot.style.marginRight = shouldOpenSlot ? `${metrics.slotTargetGap}px` : '0px';
+        }
 
-        // Fase 1 (antes de tocar la banda roja): sube suavemente siguiendo el scroll
-        // Fase 2 (desde touchScroll hasta morphEnd): se desliza y encoge frame a frame
         const freeY = metrics.startY - Math.min(s, metrics.touchScroll);
         const curX = lerp(metrics.startX, metrics.endX, easeXY);
         const curY = lerp(freeY, metrics.endY, easeY);
@@ -133,8 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const diff = targetScrollY - smoothScrollY;
 
-        if (Math.abs(diff) > 0.08) {
-            // Amortiguación exponencial independiente de los FPS del monitor
+        if (Math.abs(diff) > 0.12) {
             const alpha = 1 - Math.exp(-SMOOTH_SPEED * dt);
             smoothScrollY += diff * alpha;
             renderLogoFromScroll(smoothScrollY);
@@ -147,9 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const onScroll = () => {
-        updateBannerHeight();
-
-        // Limitamos el objetivo a morphEnd para que al volver a subir reaccione al instante
+        updateBannerPosition();
         targetScrollY = clamp(window.scrollY, 0, metrics.morphEnd);
 
         if (!rafId) {
@@ -158,7 +170,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Si el logo está acoplado arriba a la izquierda, un clic regresa suavemente al inicio
     if (comicSvg) {
         comicSvg.addEventListener('click', () => {
             const t = clamp((smoothScrollY - metrics.touchScroll) / metrics.morphDistance, 0, 1);
@@ -168,18 +179,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Inicialización limpia sin parpadeo
     computeMetrics();
     targetScrollY = clamp(window.scrollY, 0, metrics.morphEnd);
     smoothScrollY = targetScrollY;
-    updateBannerHeight();
+    updateBannerPosition();
     renderLogoFromScroll(smoothScrollY);
     floatingLogo.classList.remove('opacity-0');
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', () => {
+        if (Math.abs(window.innerWidth - lastViewportWidth) <= 2) return;
+        lastViewportWidth = window.innerWidth;
+
         computeMetrics();
-        updateBannerHeight();
+        updateBannerPosition();
         targetScrollY = clamp(window.scrollY, 0, metrics.morphEnd);
         smoothScrollY = targetScrollY;
         renderLogoFromScroll(smoothScrollY);

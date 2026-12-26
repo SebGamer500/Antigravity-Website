@@ -19,10 +19,11 @@
 <body class="bg-white text-[#151213] font-sans antialiased">
 
     <!-- BANDA SUPERIOR FLOTANTE CON TRANSPARENCIA DE VIDRIO CARMESÍ -->
-    <header
+        <header
         id="main-header"
-        class="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-[#A3141E]/75 to-[#7D0E16]/65 backdrop-blur-md backdrop-saturate-150 border-b border-white/15 shadow-[0_8px_28px_rgba(0,0,0,0.28)]"
+        class="fixed top-0 inset-x-0 z-50 bg-gradient-to-b from-[#A3141E] to-[#7D0E16] md:from-[#A3141E]/75 md:to-[#7D0E16]/65 md:backdrop-blur-md md:backdrop-saturate-150 border-b border-white/15 shadow-[0_8px_28px_rgba(0,0,0,0.28)]"
     >
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4">
 
             <!-- Izquierda: Espacio que se abre suavemente para el logo + Buscador -->
@@ -36,7 +37,7 @@
 
                 <form
                     role="search"
-                    class="flex flex-1 max-w-3xl bg-[#151213]/30 backdrop-blur-md rounded-xl overflow-hidden border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_16px_rgba(0,0,0,0.18)] focus-within:bg-[#151213]/45 focus-within:border-[#FFE047]/70 transition"
+                    class="flex flex-1 max-w-3xl bg-[#151213]/30 rounded-xl overflow-hidden border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_16px_rgba(0,0,0,0.18)] focus-within:bg-[#151213]/45 focus-within:border-[#FFE047]/70 transition"
                 >
                     <input
                         type="search"
@@ -59,7 +60,7 @@
             <!-- Botón de sesión / registro -->
             <button
                 type="button"
-                class="w-full md:w-auto px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(0,0,0,0.18)] transition flex items-center justify-center gap-2.5 shrink-0"
+                class="w-full md:w-auto px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(0,0,0,0.18)] transition flex items-center justify-center gap-2.5 shrink-0"
             >
                 <svg class="w-5 h-5 text-[#FFE047]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.118a7.5 7.5 0 0 1 15 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.5-1.632Z" />
@@ -80,7 +81,7 @@
         <svg
             id="comic-logo"
             viewBox="0 0 1100 380"
-            class="w-full h-auto overflow-visible pointer-events-auto drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]"
+            class="w-full h-auto overflow-visible pointer-events-auto md:drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]"
             aria-hidden="true"
         >
             <defs>
@@ -121,27 +122,32 @@
                 <img
                     src="img/funkos1.png"
                     alt="Colección de Funkos en AntiGravity Collectors"
-                    class="w-screen h-full object-cover object-center shrink-0 brightness-[0.85] saturate-[0.72] contrast-[1.06]"
+                    decoding="async"
+                    class="w-screen h-full object-cover object-center shrink-0 opacity-85"
                 />
                 <img
                     src="img/tienda1.png"
                     alt="Interior de tienda AntiGravity Collectors"
-                    class="w-screen h-full object-cover object-center shrink-0 brightness-[0.85] saturate-[0.72] contrast-[1.06]"
+                    decoding="async"
+                    class="w-screen h-full object-cover object-center shrink-0 opacity-85"
                 />
                 <img
                     src="img/tienda2.png"
                     alt="Exhibición de coleccionables AntiGravity"
-                    class="w-screen h-full object-cover object-center shrink-0 brightness-[0.85] saturate-[0.72] contrast-[1.06]"
+                    decoding="async"
+                    class="w-screen h-full object-cover object-center shrink-0 opacity-85"
                 />
                 <img
                     src="img/figuras1.jpg"
                     alt="Figuras de anime y videojuegos en AntiGravity"
-                    class="w-screen h-full object-cover object-center shrink-0 brightness-[0.85] saturate-[0.72] contrast-[1.06]"
+                    decoding="async"
+                    class="w-screen h-full object-cover object-center shrink-0 opacity-85"
                 />
                 <img
                     src="img/funkos2.jpg"
                     alt="Más modelos de Funkos en AntiGravity Collectors"
-                    class="w-screen h-full object-cover object-center shrink-0 brightness-[0.85] saturate-[0.72] contrast-[1.06]"
+                    decoding="async"
+                    class="w-screen h-full object-cover object-center shrink-0 opacity-85"
                 />
             </div>
         </div>
@@ -674,14 +680,14 @@
         aria-modal="true"
         aria-label="Selector de categorías de AntiGravity Collectors"
         aria-hidden="true"
-        class="fixed inset-0 z-[70] bg-[#151213]/80 backdrop-blur-md flex items-center justify-center"
+        class="fixed inset-0 z-[70] bg-[#151213]/92 md:bg-[#151213]/80 md:backdrop-blur-md flex items-center justify-center"
     >
         <!-- Botón discreto para cerrar y regresar a la portada -->
         <button
             id="card-deck-close"
             type="button"
             aria-label="Cerrar selector de categorías"
-            class="absolute top-5 right-5 z-20 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold tracking-wide backdrop-blur-md transition flex items-center gap-2 cursor-pointer"
+            class="absolute top-5 right-5 z-20 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold tracking-wide md:backdrop-blur-md transition flex items-center gap-2 cursor-pointer"
         >
             <span>Cerrar</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">

@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const overlay = document.getElementById('card-deck-overlay');
     const deckStage = document.getElementById('card-deck-stage');
     const closeBtn = document.getElementById('card-deck-close');
+    const carouselTrack = document.getElementById('carousel-track');
 
     if (!cardBtn || !cardStage || !cardImg) return;
 
@@ -290,79 +291,81 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.body.classList.add('overflow-hidden');
+        carouselTrack?.classList.add('is-paused');
         overlay.classList.add('is-open');
         overlay.setAttribute('aria-hidden', 'false');
 
-        void deckStage.offsetWidth;
+        // Doble rAF: garantiza que el navegador móvil pinte el estado inicial antes de animar
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                if (!isOpen) return;
 
                 // FASE A (0ms): La carta clickeada viaja al centro
-        const mainCard = activeCards[centerIndex].el;
-        mainCard.classList.add('phase-gather');
-        setCardTransform(mainCard, { x: 0, y: 0, rot: 0, scale: 1 });
-        window.CardAudio?.playPick();
+                const mainCard = activeCards[centerIndex].el;
+                mainCard.classList.add('phase-gather');
+                setCardTransform(mainCard, { x: 0, y: 0, rot: 0, scale: 1 });
+                window.CardAudio?.playPick();
 
-        // FASE B (250ms): Aparecen las demás cartas detrás en abanico curvo (±15°)
-        schedule(() => {
-            window.CardAudio?.playFan(total - 1);
-            activeCards.forEach(({ el, idx }) => {
-                const slot = layout.slots[idx];
-                el.classList.add('phase-gather');
-                el.style.opacity = '1';
-                setCardTransform(el, { x: slot.fanX, y: slot.fanY, rot: slot.fanRot, scale: 1 });
-            });
-        }, 250);
-
-        // FASE C (600ms): Se abren hacia los lados, suben un poco (.is-lifted) y se giran a la vez
-        schedule(() => {
-            activeCards.forEach(({ el, idx }) => {
-                const slot = layout.slots[idx];
-                el.classList.remove('phase-gather');
-                el.classList.add('phase-spread', 'is-lifted');
-
-                setCardTransform(el, { x: slot.finalX, y: slot.finalY, rot: 0, scale: 1 });
-
-                const flipDelay = idx === centerIndex ? 35 : 55;
+                // FASE B (250ms): Aparecen las demás cartas detrás en abanico curvo (±15°)
                 schedule(() => {
-                    el.classList.add('is-flipped');
-                    window.CardAudio?.playFlip(idx, idx * 0.025);
-                }, flipDelay);
+                    window.CardAudio?.playFan(total - 1);
+                    activeCards.forEach(({ el, idx }) => {
+                        const slot = layout.slots[idx];
+                        el.classList.add('phase-gather');
+                        el.style.opacity = '1';
+                        setCardTransform(el, { x: slot.fanX, y: slot.fanY, rot: slot.fanRot, scale: 1 });
+                    });
+                }, 250);
+
+                // FASE C (600ms): Se abren hacia los lados, suben (.is-lifted) y se giran
+                schedule(() => {
+                    activeCards.forEach(({ el, idx }) => {
+                        const slot = layout.slots[idx];
+                        el.classList.remove('phase-gather');
+                        el.classList.add('phase-spread', 'is-lifted');
+
+                        setCardTransform(el, { x: slot.finalX, y: slot.finalY, rot: 0, scale: 1 });
+
+                        const flipDelay = idx === centerIndex ? 35 : 55;
+                        schedule(() => {
+                            el.classList.add('is-flipped');
+                            window.CardAudio?.playFlip(idx, idx * 0.025);
+                        }, flipDelay);
+                    });
+                }, 600);
+
+                // FASE D (1100ms): Caen directo con rebote y destello rápido después
+                schedule(() => {
+                    activeCards.forEach(({ el }) => {
+                        el.classList.remove('is-lifted');
+                        el.classList.add('is-settling');
+                    });
+
+                    schedule(() => {
+                        window.CardAudio?.playLand();
+                    }, 190);
+
+                    schedule(() => {
+                        window.CardAudio?.playShimmer();
+
+                        activeCards.forEach(({ el, idx }) => {
+                            const slot = layout.slots[idx];
+                            const shimmerDelay = slot.colInRow * 75 + slot.row * 90;
+                            el.style.setProperty('--shimmer-delay', `${shimmerDelay}ms`);
+                            el.classList.add('is-shimmering');
+                        });
+                    }, 360);
+
+                    schedule(() => {
+                        activeCards.forEach(({ el }) => {
+                            el.classList.remove('is-settling');
+                            el.classList.add('is-ready');
+                        });
+                    }, 480);
+                }, 1100);
             });
-        }, 600);
-
-        // FASE D (1100ms): Caen directo desde arriba con rebote y sonido en el impacto
-        schedule(() => {
-            activeCards.forEach(({ el }) => {
-                el.classList.remove('is-lifted');
-                el.classList.add('is-settling');
-            });
-
-            // Sonido de caída justo en el golpe (42% de 460ms ≈ 190ms)
-            schedule(() => {
-                window.CardAudio?.playLand();
-            }, 190);
-
-            // Destello horizontal un instante DESPUÉS de que caen (+360ms desde que inician la caída)
-            schedule(() => {
-                window.CardAudio?.playShimmer();
-
-                activeCards.forEach(({ el, idx }) => {
-                    const slot = layout.slots[idx];
-                    const shimmerDelay = slot.colInRow * 75 + slot.row * 150;
-                    el.style.setProperty('--shimmer-delay', `${shimmerDelay}ms`);
-                    el.classList.add('is-shimmering');
-                });
-            }, 360);
-
-            // Libera el estado hover justo al terminar el rebote (+480ms)
-            schedule(() => {
-                activeCards.forEach(({ el }) => {
-                    el.classList.remove('is-settling');
-                    el.classList.add('is-ready');
-                });
-            }, 480);
-        }, 1100);
+        });
     };
-
 
     const closeDeck = () => {
         if (!isOpen) return;
@@ -373,6 +376,8 @@ document.addEventListener('DOMContentLoaded', () => {
         overlay.classList.remove('is-open');
         overlay.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('overflow-hidden');
+        carouselTrack?.classList.remove('is-paused');
+
 
         cardBtn.style.opacity = '1';
         cardBtn.style.pointerEvents = '';
