@@ -9,180 +9,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Lilita+One&display=swap" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <style>
-        @keyframes carrusel-continuo {
-            0% {
-                transform: translateX(0);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
-        }
-
-        /* Viñeta cinematográfica en carbón cálido */
-        .hero-vignette {
-            background:
-                radial-gradient(ellipse at center, rgba(16, 13, 14, 0.56) 0%, rgba(16, 13, 14, 0.80) 100%),
-                linear-gradient(to bottom, rgba(20, 12, 14, 0.72) 0%, rgba(20, 12, 14, 0.24) 48%, rgba(20, 12, 14, 0.72) 100%);
-        }
-
-        .hero-warm-glow {
-            background: radial-gradient(ellipse at center, rgba(255, 138, 0, 0.14) 0%, rgba(255, 138, 0, 0) 65%);
-        }
-
-        /* === TÍTULO CÓMIC FLOTANTE === */
-        #floating-logo {
-            transform-origin: center center;
-            will-change: transform;
-        }
-
-        .comic-letter {
-            cursor: pointer;
-        }
-
-        .comic-letter .letter-lift {
-            transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.24s ease;
-            will-change: transform;
-        }
-
-        .comic-letter:hover .letter-lift {
-            transform: translateY(-7px) scale(1.03);
-            filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.65));
-        }
-
-        /* Cuando el logo está acoplado en pequeño en la esquina superior izquierda */
-        #floating-logo.is-docked .comic-letter:hover .letter-lift {
-            transform: none;
-            filter: none;
-        }
-
-        #floating-logo.is-docked svg {
-            cursor: pointer;
-            transition: filter 0.2s ease;
-        }
-
-        #floating-logo.is-docked svg:hover {
-            filter: brightness(1.08) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
-        }
-
-        /* === CARTA MISTERIOSA: BRILLO CRISTALINO + INSPECCIÓN 3D === */
-        @keyframes crystal-sweep-tr-bl {
-            0% {
-                transform: translate(38%, -38%);
-                opacity: 0;
-                animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1);
-            }
-            6% {
-                opacity: 1;
-            }
-            36% {
-                transform: translate(-38%, 38%);
-                opacity: 1;
-            }
-            42%, 100% {
-                transform: translate(-38%, 38%);
-                opacity: 0;
-            }
-        }
-
-        @keyframes crystal-aura-pulse {
-            0%, 44%, 100% {
-                box-shadow:
-                    0 18px 34px -8px rgba(21, 18, 19, 0.30),
-                    0 0 0 1px rgba(148, 163, 184, 0.35);
-            }
-            18% {
-                box-shadow:
-                    0 20px 38px -6px rgba(21, 18, 19, 0.34),
-                    0 0 26px 4px rgba(148, 163, 184, 0.55),
-                    0 0 14px 2px rgba(186, 230, 253, 0.80);
-            }
-        }
-
-        .mystery-card {
-            perspective: 1000px;
-        }
-
-        .card-tilt-stage {
-            display: block;
-            transform-style: preserve-3d;
-            will-change: transform;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .mystery-card.is-tilting .card-tilt-stage {
-            transition: transform 0.08s ease-out;
-        }
-
-        .card-inspect-glare {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            opacity: 0;
-            mix-blend-mode: screen;
-            transition: opacity 0.3s ease;
-            background: radial-gradient(
-                circle at var(--glare-x, 50%) var(--glare-y, 50%),
-                rgba(255, 255, 255, 0.42) 0%,
-                rgba(224, 242, 254, 0.16) 28%,
-                transparent 62%
-            );
-        }
-
-        .mystery-card.is-tilting .card-inspect-glare {
-            opacity: 1;
-        }
-
-        .mystery-card[data-state="idle"] .card-crystal-frame {
-            animation: crystal-aura-pulse 4s infinite;
-        }
-
-        .crystal-rim-sweep {
-            position: absolute;
-            top: -100%;
-            left: -100%;
-            width: 300%;
-            height: 300%;
-            pointer-events: none;
-            background: linear-gradient(
-                225deg,
-                transparent 38%,
-                rgba(203, 213, 225, 0.5) 45%,
-                rgba(255, 255, 255, 1) 50%,
-                rgba(186, 230, 253, 0.85) 54%,
-                transparent 62%
-            );
-        }
-
-        .crystal-face-sweep {
-            position: absolute;
-            top: -100%;
-            left: -100%;
-            width: 300%;
-            height: 300%;
-            pointer-events: none;
-            mix-blend-mode: screen;
-            background: linear-gradient(
-                225deg,
-                transparent 37%,
-                rgba(226, 232, 240, 0.14) 43%,
-                rgba(255, 255, 255, 0.78) 48.5%,
-                rgba(224, 242, 254, 0.92) 50%,
-                rgba(255, 255, 255, 0.35) 52.5%,
-                rgba(203, 213, 225, 0.15) 56%,
-                transparent 62%
-            );
-        }
-
-        .mystery-card[data-state="idle"] .crystal-rim-sweep,
-        .mystery-card[data-state="idle"] .crystal-face-sweep {
-            animation: crystal-sweep-tr-bl 4s infinite;
-        }
-    </style>
 </head>
 
 <body class="bg-white text-[#151213] font-sans antialiased">
@@ -357,21 +188,519 @@
             </button>
         </section>
 
-        <!-- ÁREA TEMPORAL DE CONTENIDO PARA PROBAR EL SCROLL (LUEGO AQUÍ VAN OFERTAS, UBICACIÓN Y REDES) -->
-        <section class="relative z-20 bg-white max-w-5xl mx-auto px-4 pb-28 min-h-[110vh] flex flex-col items-center text-center gap-6">
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone-400">
-                Espacio listo para siguientes secciones
-            </p>
-            <p class="text-stone-500 max-w-md text-sm">
-                Baja y sube para probar cómo el carrusel se ancla en tamaño compacto y el título se acomoda en la esquina superior izquierda.
-            </p>
+        <!-- 1. FRASE DEL NEGOCIO -->
+        <section
+            id="frase-negocio"
+            aria-label="Eslogan de AntiGravity Collectors"
+            class="relative z-20 bg-white pt-2 pb-16 sm:pb-20"
+        >
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+                <!-- Detalle visual superior -->
+                <div class="reveal-fade-drop inline-flex items-center gap-3 mb-4" data-reveal="fade-drop" aria-hidden="true">
+                    <span class="w-8 h-[2px] bg-[#B51621] rounded-full"></span>
+                    <span class="text-xs font-extrabold uppercase tracking-[0.22em] text-[#B51621]">
+                        AntiGravity Collectors
+                    </span>
+                    <span class="w-8 h-[2px] bg-[#B51621] rounded-full"></span>
+                </div>
+
+                <!-- Frase principal -->
+                <blockquote
+                    data-reveal="text-drop"
+                    data-reveal-delay="80"
+                    class="text-2xl sm:text-4xl font-extrabold text-[#151213] tracking-tight leading-snug"
+                >
+                    “Tienda de coleccionismo con más de 29 años en el rubro”
+                </blockquote>
+
+                <!-- Línea breve de apoyo -->
+                <p
+                    data-reveal="text-drop"
+                    data-reveal-delay="220"
+                    class="mt-4 text-sm sm:text-base text-stone-500 max-w-2xl mx-auto"
+                >
+                    Encuentra tus artículos favoritos de anime, comics, videojuegos, kpop y ciencia ficción.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. ESPACIO PARA OFERTAS DEL MOMENTO (TÍTULO MODIFICABLE + CAJONES SIMBÓLICOS) -->
+        <section
+            id="ofertas-temporada"
+            aria-labelledby="ofertas-titulo"
+            class="relative z-20 bg-white pb-24 sm:pb-28"
+        >
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+                <!-- Encabezado modificable según la fecha o campaña -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-5 border-b border-stone-200">
+                    <div>
+                        <span
+                            id="ofertas-etiqueta"
+                            data-reveal="text-drop"
+                            class="reveal-pill inline-block px-3 py-1 mb-3 rounded-full bg-[#B51621]/10 text-[#B51621] text-xs font-extrabold uppercase tracking-wider"
+                        >
+                            Promoción de Temporada
+                        </span>
+
+                        <h2
+                            id="ofertas-titulo"
+                            data-reveal="text-drop"
+                            data-reveal-delay="110"
+                            class="text-2xl sm:text-3xl font-extrabold text-[#151213] tracking-tight"
+                        >
+                            Ofertas del Momento
+                        </h2>
+
+                        <p
+                            id="ofertas-subtitulo"
+                            data-reveal="text-drop"
+                            data-reveal-delay="220"
+                            class="mt-1.5 text-sm sm:text-base text-stone-500"
+                        >
+                            Descuentos especiales por tiempo limitado en piezas seleccionadas.
+                        </p>
+                    </div>
+
+                    <a
+                        href="#ofertas-temporada"
+                        data-reveal="fade-drop"
+                        data-reveal-delay="300"
+                        class="reveal-fade-drop inline-flex items-center gap-2 text-sm font-bold text-[#B51621] hover:text-[#151213] transition shrink-0"
+                    >
+                        <span>Ver todas las ofertas</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
+
+                <!-- Cuadrícula responsiva: 2 columnas compactas en celular, 3 columnas intactas en escritorio -->
+                <div
+                    id="ofertas-grid"
+                    class="grid grid-cols-3 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-7"
+                >
+
+                    <!-- Cajón de producto 1 -->
+                    <article
+                        data-reveal="card-snap"
+                        class="reveal-card group bg-white rounded-xl sm:rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#B51621]/30 transition-all duration-300 flex flex-col"
+                    >
+                        <div class="relative aspect-square sm:aspect-[4/3] bg-stone-100 border-b border-stone-100 flex flex-col items-center justify-center p-3 sm:p-6 text-stone-400">
+                            <span class="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg bg-[#B51621] text-white text-[10px] sm:text-xs font-extrabold tracking-wide shadow-sm">
+                                -20%
+                            </span>
+                            <svg class="w-7 h-7 sm:w-10 sm:h-10 mb-1 sm:mb-2 text-stone-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
+                            </svg>
+                            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-center">Imagen del producto</span>
+                        </div>
+
+                        <div class="p-3 sm:p-5 flex flex-col flex-1">
+                            <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#E84A0C] mb-0.5 sm:mb-1">
+                                Categoría
+                            </span>
+                            <h3 class="text-sm sm:text-lg font-bold text-[#151213] leading-snug mb-1.5 sm:mb-2">
+                                Producto en oferta #1
+                            </h3>
+                            <p class="hidden sm:block text-xs text-stone-500 mb-5">
+                                Espacio reservado para descripción breve o edición del coleccionable.
+                            </p>
+
+                            <div class="mt-auto pt-2.5 sm:pt-4 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+                                <div class="flex flex-col">
+                                    <span class="text-[11px] sm:text-xs text-stone-400 line-through">$000.00</span>
+                                    <span class="text-base sm:text-xl font-extrabold text-[#151213]">$000.00</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#151213] hover:bg-[#B51621] text-white text-[11px] sm:text-xs font-bold tracking-wide transition cursor-pointer"
+                                >
+                                    Ver detalle
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Cajón de producto 2 -->
+                    <article
+                        data-reveal="card-snap"
+                        class="reveal-card group bg-white rounded-xl sm:rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#B51621]/30 transition-all duration-300 flex flex-col"
+                    >
+                        <div class="relative aspect-square sm:aspect-[4/3] bg-stone-100 border-b border-stone-100 flex flex-col items-center justify-center p-3 sm:p-6 text-stone-400">
+                            <span class="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg bg-[#B51621] text-white text-[10px] sm:text-xs font-extrabold tracking-wide shadow-sm">
+                                OFERTA
+                            </span>
+                            <svg class="w-7 h-7 sm:w-10 sm:h-10 mb-1 sm:mb-2 text-stone-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
+                            </svg>
+                            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-center">Imagen del producto</span>
+                        </div>
+
+                        <div class="p-3 sm:p-5 flex flex-col flex-1">
+                            <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#E84A0C] mb-0.5 sm:mb-1">
+                                Categoría
+                            </span>
+                            <h3 class="text-sm sm:text-lg font-bold text-[#151213] leading-snug mb-1.5 sm:mb-2">
+                                Producto en oferta #2
+                            </h3>
+                            <p class="hidden sm:block text-xs text-stone-500 mb-5">
+                                Espacio reservado para descripción breve o edición del coleccionable.
+                            </p>
+
+                            <div class="mt-auto pt-2.5 sm:pt-4 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+                                <div class="flex flex-col">
+                                    <span class="text-[11px] sm:text-xs text-stone-400 line-through">$000.00</span>
+                                    <span class="text-base sm:text-xl font-extrabold text-[#151213]">$000.00</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#151213] hover:bg-[#B51621] text-white text-[11px] sm:text-xs font-bold tracking-wide transition cursor-pointer"
+                                >
+                                    Ver detalle
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Cajón de producto 3 -->
+                    <article
+                        data-reveal="card-snap"
+                        class="reveal-card group bg-white rounded-xl sm:rounded-2xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-[#B51621]/30 transition-all duration-300 flex flex-col"
+                    >
+                        <div class="relative aspect-square sm:aspect-[4/3] bg-stone-100 border-b border-stone-100 flex flex-col items-center justify-center p-3 sm:p-6 text-stone-400">
+                            <span class="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg bg-[#151213] text-[#FFE45E] text-[10px] sm:text-xs font-extrabold tracking-wide shadow-sm">
+                                ESPECIAL
+                            </span>
+                            <svg class="w-7 h-7 sm:w-10 sm:h-10 mb-1 sm:mb-2 text-stone-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
+                            </svg>
+                            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-center">Imagen del producto</span>
+                        </div>
+
+                        <div class="p-3 sm:p-5 flex flex-col flex-1">
+                            <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#E84A0C] mb-0.5 sm:mb-1">
+                                Categoría
+                            </span>
+                            <h3 class="text-sm sm:text-lg font-bold text-[#151213] leading-snug mb-1.5 sm:mb-2">
+                                Producto en oferta #3
+                            </h3>
+                            <p class="hidden sm:block text-xs text-stone-500 mb-5">
+                                Espacio reservado para descripción breve o edición del coleccionable.
+                            </p>
+
+                            <div class="mt-auto pt-2.5 sm:pt-4 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+                                <div class="flex flex-col">
+                                    <span class="text-[11px] sm:text-xs text-stone-400 line-through">$000.00</span>
+                                    <span class="text-base sm:text-xl font-extrabold text-[#151213]">$000.00</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="w-full sm:w-auto px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl bg-[#151213] hover:bg-[#B51621] text-white text-[11px] sm:text-xs font-bold tracking-wide transition cursor-pointer"
+                                >
+                                    Ver detalle
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+                <!-- SEPARADOR VISUAL ENTRE OFERTAS Y DATOS DE LA TIENDA -->
+        <div class="relative z-20 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-4" aria-hidden="true">
+                <span class="h-px flex-1 bg-stone-200"></span>
+                <span class="flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B51621]/40"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B51621]"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#B51621]/40"></span>
+                </span>
+                <span class="h-px flex-1 bg-stone-200"></span>
+            </div>
+        </div>
+
+        <!-- 3. UBICACIÓN, REDES SOCIALES Y CONTACTO -->
+        <section
+            id="ubicacion-contacto"
+            aria-labelledby="contacto-titulo"
+            class="relative z-20 bg-gradient-to-b from-white via-stone-50/80 to-stone-100/70 pt-16 sm:pt-20 pb-20 sm:pb-24"
+        >
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+                <!-- Encabezado con animación de caída de letras -->
+                <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                    <span
+                        data-reveal="text-drop"
+                        class="reveal-pill inline-block px-3 py-1 mb-3 rounded-full bg-[#151213]/5 text-[#B51621] text-xs font-extrabold uppercase tracking-wider"
+                    >
+                        Visítanos o escríbenos
+                    </span>
+                    <h2
+                        id="contacto-titulo"
+                        data-reveal="text-drop"
+                        data-reveal-delay="100"
+                        class="text-2xl sm:text-3xl font-extrabold text-[#151213] tracking-tight"
+                    >
+                        Ubicación, Redes y Contacto
+                    </h2>
+                    <p
+                        data-reveal="text-drop"
+                        data-reveal-delay="200"
+                        class="mt-2 text-sm sm:text-base text-stone-500"
+                    >
+                        Pasa por tu próxima pieza coleccionable o pregúntanos por disponibilidad y apartados.
+                    </p>
+                </div>
+
+                <!-- Grid principal: Mapa/Ubicación (izquierda) + Contacto y Redes (derecha) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-stretch">
+
+                    <!-- TARJETA DE UBICACIÓN Y MAPA -->
+                    <div
+                        data-reveal="card-snap"
+                        class="reveal-card lg:col-span-7 bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden flex flex-col"
+                    >
+                        <!-- Espacio listo para pegar el <iframe> de Google Maps -->
+                                                <!-- Mapa responsivo de Google Maps -->
+                        <div class="relative w-full h-56 sm:h-72 bg-stone-100 shrink-0 overflow-hidden">
+                            <iframe
+                                title="Ubicación de AntiGravity Collectors en Google Maps"
+                                class="block w-full h-full border-0"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30358.324423685586!2d-93.00394162568358!3d17.988478900000022!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85edd7ca85f195ab%3A0xa9756412f7691dd5!2sAntigravity%20Collectors!5e0!3m2!1ses-419!2smx!4v1798310658502!5m2!1ses-419!2smx"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                            ></iframe>
+                        </div>
+
+
+                        <!-- Dirección y horarios -->
+                        <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 flex-1">
+                            <div class="space-y-2.5">
+                                <div class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-[#B51621] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                    </svg>
+                                    <div>
+                                        <h3 class="text-sm font-extrabold text-[#151213]">Dirección</h3>
+                                        <p class="text-sm text-stone-600">
+                                            Perif. Carlos Pellicer Cámara 1840, Carrizal, 86108 Villahermosa, Tab.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-2.5">
+                                    <svg class="w-5 h-5 text-[#E84A0C] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                    </svg>
+                                    <div>
+                                        <h3 class="text-sm font-extrabold text-[#151213]">Horario de atención</h3>
+                                        <p class="text-sm text-stone-600">
+                                            Martes a Domingo: 12:00PM - 9:00PM | Lunes: 1:00PM - 9:00PM
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <a
+                                href="https://maps.google.com"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#151213] hover:bg-[#B51621] text-white text-xs font-bold tracking-wide transition shrink-0"
+                            >
+                                <span>Cómo llegar</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- COLUMNA DERECHA: CONTACTO DIRECTO + REDES SOCIALES -->
+                    <div class="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
+
+                        <!-- Tarjeta de datos de contacto -->
+                        <div
+                            data-reveal="card-snap"
+                            class="reveal-card bg-white rounded-2xl border border-stone-200 shadow-sm p-5 sm:p-6 flex-1"
+                        >
+                            <h3 class="text-base font-extrabold text-[#151213] mb-4 flex items-center gap-2">
+                                <span class="w-2 h-5 rounded-full bg-[#B51621]" aria-hidden="true"></span>
+                                Contacto directo
+                            </h3>
+
+                            <ul class="space-y-3.5 text-sm">
+                                <li>
+                                    <a
+                                        href="https://wa.me/529933968832"
+                                        class="group flex items-center gap-3 p-2.5 -mx-2.5 rounded-xl hover:bg-stone-50 transition"
+                                    >
+                                        <span class="w-10 h-10 rounded-xl bg-[#B51621]/10 text-[#B51621] group-hover:bg-[#B51621] group-hover:text-white flex items-center justify-center transition shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                                            </svg>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <span class="block text-[11px] font-bold uppercase tracking-wider text-stone-400">Teléfono / WhatsApp</span>
+                                            <span class="font-bold text-[#151213] group-hover:text-[#B51621] transition">+529933968832</span>
+                                        </div>
+                                    </a>
+                                </li>
+
+                                <li>
+                                    <a
+                                        href="mailto:contacto@antigravitycollectors.com"
+                                        class="group flex items-center gap-3 p-2.5 -mx-2.5 rounded-xl hover:bg-stone-50 transition"
+                                    >
+                                        <span class="w-10 h-10 rounded-xl bg-[#E84A0C]/10 text-[#E84A0C] group-hover:bg-[#E84A0C] group-hover:text-white flex items-center justify-center transition shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+                                            </svg>
+                                        </span>
+                                        <div class="min-w-0">
+                                            <span class="block text-[11px] font-bold uppercase tracking-wider text-stone-400">Correo electrónico</span>
+                                            <span class="font-bold text-[#151213] group-hover:text-[#E84A0C] transition truncate block">contacto@antigravitycollectors.com</span>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Tarjeta de redes sociales -->
+                        <div
+                            data-reveal="card-snap"
+                            class="reveal-card bg-white rounded-2xl border border-stone-200 shadow-sm p-5 sm:p-6"
+                        >
+                            <h3 class="text-base font-extrabold text-[#151213] mb-1.5 flex items-center gap-2">
+                                <span class="w-2 h-5 rounded-full bg-[#E84A0C]" aria-hidden="true"></span>
+                                Síguenos en redes
+                            </h3>
+                            <p class="text-xs text-stone-500 mb-4">
+                                Entérate primero de nuevos lanzamientos, preventas y entregas especiales.
+                            </p>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <!-- Facebook -->
+                                <a
+                                    href="https://www.facebook.com/profile.php?id=100090222390538#"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-[#151213] hover:text-white hover:border-[#151213] text-[#151213] text-xs font-bold transition"
+                                >
+                                    <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M13.5 21v-7.5h2.55l.38-2.95H13.5V8.67c0-.85.24-1.43 1.46-1.43h1.56V4.6a20.8 20.8 0 0 0-2.27-.12c-2.25 0-3.79 1.37-3.79 3.9v2.17H7.9v2.95h2.56V21h3.04Z" />
+                                    </svg>
+                                    <span>Facebook</span>
+                                </a>
+
+                                <!-- Instagram -->
+                                <a
+                                    href="https://www.instagram.com/antigravity_collectors/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-[#B51621] hover:text-white hover:border-[#B51621] text-[#151213] text-xs font-bold transition"
+                                >
+                                    <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22a3.7 3.7 0 0 1-.9 1.38 3.7 3.7 0 0 1-1.38.9c-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.05-.41-2.22C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41C8.42 2.17 8.8 2.16 12 2.16Zm0 3.68a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32Zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.84a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z" />
+                                    </svg>
+                                    <span>Instagram</span>
+                                </a>
+
+                                <!-- TikTok -->
+                                <a
+                                    href="https://www.tiktok.com/@antigravity.collectors?is_from_webapp=1&sender_device=pc"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-[#151213] hover:text-white hover:border-[#151213] text-[#151213] text-xs font-bold transition"
+                                >
+                                    <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.4a6.33 6.33 0 0 0-.86-.06A6.34 6.34 0 0 0 3.14 15.7a6.34 6.34 0 0 0 10.86 4.43 6.29 6.29 0 0 0 1.82-4.44V8.81a8.28 8.28 0 0 0 4.84 1.56V6.93a4.8 4.8 0 0 1-1.07-.24Z" />
+                                    </svg>
+                                    <span>TikTok</span>
+                                </a>
+
+                                <!-- WhatsApp -->
+                                <a
+                                    href="https://wa.me/529933968832"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50/70 hover:bg-emerald-600 hover:text-white hover:border-emerald-600 text-[#151213] text-xs font-bold transition"
+                                >
+                                    <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.33.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.98 1-3.66-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.44-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.34Z" />
+                                    </svg>
+                                    <span>WhatsApp</span>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
         </section>
     </main>
+    
+        <!-- PIE DE PÁGINA EN TINTA OBSIDIANA -->
+    <footer class="relative z-20 bg-[#151213] text-stone-400 border-t-4 border-[#B51621]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="text-white font-extrabold tracking-wide text-sm">
+                    ANTIGRAVITY <span class="text-[#FF9B15]">Collectors</span>
+                </p>
+                <p class="text-xs text-stone-500 mt-1">
+                    © 2026 AntiGravity Collectors. Todos los derechos reservados.
+                </p>
+            </div>
+
+            <nav aria-label="Navegación rápida del pie de página" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold">
+                <a href="#hero-spacer" class="hover:text-[#FFE45E] transition">Inicio</a>
+                <a href="#carta-interactiva" class="hover:text-[#FFE45E] transition">Categorías</a>
+                <a href="#ofertas-temporada" class="hover:text-[#FFE45E] transition">Ofertas</a>
+                <a href="#ubicacion-contacto" class="hover:text-[#FFE45E] transition">Contacto</a>
+            </nav>
+        </div>
+    </footer>
+
+
+        <!-- ESCENARIO EN PANTALLA COMPLETA PARA DESPLEGAR LAS CARTAS DE CATEGORÍAS -->
+    <div
+        id="card-deck-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Selector de categorías de AntiGravity Collectors"
+        aria-hidden="true"
+        class="fixed inset-0 z-[70] bg-[#151213]/80 backdrop-blur-md flex items-center justify-center"
+    >
+        <!-- Botón discreto para cerrar y regresar a la portada -->
+        <button
+            id="card-deck-close"
+            type="button"
+            aria-label="Cerrar selector de categorías"
+            class="absolute top-5 right-5 z-20 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold tracking-wide backdrop-blur-md transition flex items-center gap-2 cursor-pointer"
+        >
+            <span>Cerrar</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+        </button>
+
+        <!-- Contenedor donde js/mystery-card.js genera y anima las cartas -->
+        <div id="card-deck-stage" class="relative w-full h-full pointer-events-none"></div>
+    </div>
+
+
 
     <!-- Scripts separados por responsabilidad -->
     <script src="js/carousel.js"></script>
     <script src="js/comic-title.js"></script>
     <script src="js/mystery-card.js"></script>
     <script src="js/scroll-header.js"></script>
+    <script src="js/scroll-reveal.js"></script>
+    <script src="js/card-audio.js"></script>
 </body>
 </html>
